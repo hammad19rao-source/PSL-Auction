@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071612">
+  <meta name="description" content="A live, playable Pakistan Super League fantasy auction room.">
+  <title>PSL Auction Room — Build your squad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHome" aria-label="PSL Auction Room home">
+      <span class="brand-mark"><span>PSL</span><i>✦</i></span>
+      <span class="brand-copy"><b>AUCTION ROOM</b><small>THE MOCK AUCTION EXPERIENCE</small></span>
+    </a>
+    <div class="topbar-right"><span class="season-pill"><i></i> SEASON 12 · MOCK DRAFT</span><button class="icon-button" id="soundToggle" title="Toggle sound" aria-label="Toggle sound">♫</button></div>
+  </header>
+
+  <main id="app">
+    <section class="landing" id="landingView">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> YOUR AUCTION. YOUR DYNASTY.</div>
+          <h1>Build a squad<br>that <em>means business.</em></h1>
+          <p>Eight franchises. One room. Every bid changes the game.<br>Step into the gavel seat and build your PSL champions.</p>
+          <div class="hero-buttons"><button class="button button-lime" id="soloStart"><span>Enter solo auction</span><b>↗</b></button><button class="button button-quiet" id="rulesOpen">How it works <span>↗</span></button></div>
+          <div class="hero-proof"><div class="avatar-stack"><i>⚡</i><i>🏏</i><i>✦</i></div><span><b>300 players</b> · 8 franchises · one champion</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="stadium-glow"></div><div class="hero-ball"><div class="ball-seam"></div><span>PSL</span></div>
+          <div class="hero-stamp">THE<br><b>GAVEL</b><br>IS YOURS</div>
+          <div class="art-label label-left"><b>51.0</b><small>CR PURSE</small></div>
+          <div class="art-label label-right"><b>08</b><small>FRANCHISES</small></div>
+          <div class="field-line"></div><div class="art-caption">PAKISTAN SUPER LEAGUE <span>·</span> MOCK AUCTION</div>
+        </div>
+      </div>
+      <div class="facts-strip"><div><strong>51<span>cr</span></strong><small>TEAM PURSE</small></div><div><strong>15—20</strong><small>SQUAD SIZE</small></div><div><strong>08</strong><small>OVERSEAS MAX</small></div><div><strong>300</strong><small>PLAYERS IN POOL</small></div><div class="facts-note"><span class="live-dot"></span> BUILT FOR THE LOVE OF THE GAME</div></div>
+
+      <section class="mode-section">
+        <div class="section-heading"><div><div class="eyebrow">PICK YOUR FORMAT</div><h2>How do you want to play?</h2></div><span class="section-index">01 / 03</span></div>
+        <div class="mode-grid">
+          <article class="mode-card featured-mode"><div class="mode-number">01</div><div class="mode-icon solo-icon">◉</div><div class="mode-tag">QUICK START</div><h3>Solo auction</h3><p>Take the gavel yourself. Seven AI franchises will fight you for the best names.</p><button id="soloCard" class="text-action">Choose your team <span>↗</span></button><div class="card-streak"></div></article>
+          <article class="mode-card"><div class="mode-number">02</div><div class="mode-icon room-icon">⌘</div><div class="mode-tag">PLAY TOGETHER</div><h3>Create a room</h3><p>Host a private auction. Share your invite code with friends and take your seats.</p><button id="createCard" class="text-action">Set up a room <span>↗</span></button></article>
+          <article class="mode-card"><div class="mode-number">03</div><div class="mode-icon join-icon">↗</div><div class="mode-tag">GOT AN INVITE?</div><h3>Join a room</h3><p>Have a room code? Pull up a seat and compete for your franchise.</p><button id="joinCard" class="text-action">Enter a room code <span>↗</span></button></article>
+        </div>
+      </section>
+      <footer class="landing-footer"><span>© PSL AUCTION ROOM · FAN-MADE MOCK AUCTION</span><button id="footerRules">AUCTION RULES ↗</button><span>MADE FOR THE GAME <b>✦</b></span></footer>
+    </section>
+
+    <section class="setup-view hidden" id="setupView">
+      <button class="back-link" id="backHome">← <span>Back to home</span></button>
+      <div class="setup-head"><div class="eyebrow" id="setupEyebrow">MAKE IT YOURS</div><h1 id="setupTitle">Choose your franchise.</h1><p id="setupSub">One team is yours. Seven sharp AI managers are waiting.</p></div>
+      <div class="setup-fields hidden" id="roomFields"><label>Your name<input id="playerName" maxlength="18" value="Manager" placeholder="Enter your name"></label><label id="roomCodeField" class="hidden">Room code<input id="roomCodeInput" maxlength="8" placeholder="e.g. PSL7K2"></label></div>
+      <div class="team-select-grid" id="teamSelectGrid"></div>
+      <div class="setup-bottom"><div class="setup-note"><span>ⓘ</span><span>Each team starts with <b>51 crore</b>. Pick carefully; the room fills fast.</span></div><button class="button button-lime" id="setupContinue" disabled><span>Continue</span><b>↗</b></button></div>
+    </section>
+
+    <section class="lobby-view hidden" id="lobbyView">
+      <button class="back-link" id="lobbyBack">← <span>Back</span></button>
+      <div class="lobby-layout"><div class="lobby-main"><div class="eyebrow"><span class="live-dot"></span> PRIVATE AUCTION ROOM</div><h1>Room is <em>ready.</em></h1><p class="lobby-lede">Invite your friends to fill the room. Empty seats will be handled by AI.</p>
+        <div class="invite-panel"><div><small>ROOM CODE</small><strong id="roomCodeDisplay">------</strong></div><button id="copyCode" class="copy-button">COPY CODE</button><div class="invite-divider"></div><div class="invite-link-wrap"><small>INVITE LINK</small><strong id="inviteLinkDisplay">Preparing secure invite…</strong></div><button id="copyLink" class="copy-button">COPY LINK</button></div>
+        <div class="lobby-seat-head"><b>FRANCHISE SEATS</b><span id="seatCount">1 / 8 SEATED</span></div><div class="lobby-seats" id="lobbySeats"></div>
+      </div><aside class="lobby-aside"><div class="lobby-aside-icon">✦</div><div class="eyebrow">HOST CONTROLS</div><h3>Ready when<br>you are.</h3><p>Share the invite. When everyone’s in, start the auction. The seven open franchises will be managed by AI.</p><button class="button button-lime full-width" id="startRoom"><span>Start auction</span><b>↗</b></button><button id="cancelRoom" class="text-action cancel-action">Cancel room <span>↗</span></button><div class="room-footnote">KEEP THIS TAB OPEN WHILE PLAYING</div></aside></div>
+    </section>
+
+    <section class="join-view hidden" id="joinView">
+      <button class="back-link" id="joinBack">← <span>Back to home</span></button>
+      <div class="join-card"><div class="mode-icon join-icon">↗</div><div class="eyebrow">YOU’RE ON THE LIST</div><h1>Join an auction.</h1><p>Enter the room code your host shared, choose a team, and take your seat.</p><label>Your name<input id="joinName" maxlength="18" value="Manager" placeholder="Enter your name"></label><label>Room code<input id="joinCode" maxlength="8" placeholder="e.g. PSL7K2" autocomplete="off"></label><button class="button button-lime full-width" id="joinRoomButton"><span>Find room</span><b>↗</b></button><p class="join-status" id="joinStatus"></p><div class="join-footnote">ROOM CODES ARE NOT CASE SENSITIVE</div></div>
+    </section>
+
+    <section class="auction-view hidden" id="auctionView">
+      <div class="auction-topline"><div class="auction-breadcrumb"><span class="brand-small">PSL</span><span>/</span><b>LIVE AUCTION</b><span class="online-indicator"><i></i><span id="connectionLabel">SOLO SESSION</span></span></div><div class="auction-top-actions"><span class="round-pill" id="roundLabel">LOT 001 / 300</span><button id="pauseButton" class="small-control">Ⅱ &nbsp; PAUSE</button><button id="exitAuction" class="small-control">EXIT</button></div></div>
+      <div class="auction-layout">
+        <aside class="auction-sidebar"><div class="sidebar-section"><div class="side-title">YOUR FRANCHISE <span>●</span></div><div class="your-team-card" id="yourTeamCard"></div><div class="wallet-box"><div class="wallet-label"><span>AVAILABLE PURSE</span><span>51.0 CR</span></div><div class="purse-big"><span id="purseValue">51.0</span><small>CR</small></div><div class="purse-track"><span id="purseTrack"></span></div><div class="squad-stats"><div><strong id="yourPlayerCount">00</strong><small>PLAYERS</small></div><div><strong id="yourLocalCount">00</strong><small>LOCAL</small></div><div><strong id="yourForeignCount">00</strong><small>OVERSEAS</small></div></div><button class="squad-open" id="openSquads"><span>View all squads</span><b>↗</b></button></div></div>
+          <div class="sidebar-section other-teams-section"><div class="side-title">FRANCHISE TABLE <span id="teamTableCount">08 TEAMS</span></div><div class="mini-team-list" id="miniTeamList"></div></div>
+          <div class="sidebar-section pool-sidebar"><div class="side-title">PLAYER POOL <span id="poolCount">300 LEFT</span></div><div class="pool-role-filters" id="poolRoleFilters"><button class="active" data-role="All">ALL</button><button data-role="Batter">BAT</button><button data-role="Keeper">WK</button><button data-role="All-rounder">AR</button><button data-role="Bowler">BOWL</button></div><div class="pool-mini-list" id="poolPreview"></div></div>
+        </aside>
+        <section class="auction-center"><div class="stage-heading"><div><div class="eyebrow"><span class="live-dot"></span> THE GAVEL IS LIVE</div><h2 id="stageHeading">Player on the block</h2></div><div class="category-legend" id="categoryLegend"></div></div>
+          <div class="player-stage" id="playerStage"><div class="stage-watermark">PSL</div><div class="spotlight"></div><div class="player-art-number" id="playerInitials">BA</div><div class="player-info"><div class="player-label-row"><span class="role-chip" id="playerRole">BATTER</span><span class="player-country" id="playerCountry">🇵🇰 PAKISTAN</span></div><h1 id="playerNameDisplay">Babar Azam</h1><div class="player-meta"><span id="playerProfile">Right-hand bat · Powerplay anchor</span><span class="meta-divider">/</span><span id="playerRating">★ 94 rating</span></div><div class="player-tags" id="playerTags"></div></div><div class="player-card-bottom"><div class="base-price"><small>BASE PRICE</small><strong><span id="baseValue">4.5</span><small>CR</small></strong></div><div class="category-stamp" id="categoryStamp"><span>PLATINUM</span><b>01</b></div></div></div>
+          <div class="bid-row"><div class="bid-current"><small>CURRENT BID</small><strong><span id="currentBidValue">4.5</span> <small>CR</small></strong><span class="bid-leader" id="bidLeader">Waiting for the opening bid</span></div><div class="bid-action-area"><div class="bid-help-line"><div class="bid-help" id="bidHelp">Opening bid window</div><div class="bid-clock" id="bidClock"><b>10</b><small>SEC</small></div></div><div class="bid-actions"><button class="button button-outline pass-button" id="passButton"><span>Pass</span><small>P</small></button><button class="button button-lime bid-button" id="bidButton"><span>Bid <b id="bidButtonValue">4.7 cr</b></span><small>↗</small></button></div></div></div>
+          <div class="auction-feed"><div class="feed-head"><b>AUCTION FLOOR</b><span id="feedStatus"><i></i> LIVE</span></div><div class="feed-lines" id="feedLines"></div></div>
+        </section>
+        <aside class="auction-queue"><div class="queue-head"><div><div class="eyebrow">ON THE BLOCK</div><h3>Coming up</h3></div><button class="queue-filter" id="queueFilterButton">ALL <span>⌄</span></button></div><div class="queue-next" id="queueNext"></div><div class="queue-footer"><span id="queueCount">300 PLAYERS IN POOL</span><span>✦</span></div><div class="rule-card"><div>THE RULES</div><p>Minimum squad <b>15</b><br>Maximum squad <b>20</b><br>Overseas limit <b>8</b><br>Hard purse cap <b>51 cr</b></p><button id="rulesAuction">Full auction rules ↗</button></div></aside>
+      </div>
+      <div class="auction-bottom"><span>PSL AUCTION ROOM <b>✦</b> MOCK DRAFT</span><span>ALL BIDS IN PAKISTANI CRORE</span><span id="savedIndicator">LOCAL SESSION · KEEP THIS TAB OPEN</span></div>
+    </section>
+
+    <section class="squad-view hidden" id="squadView">
+      <div class="squad-topline"><button class="back-link" id="squadBack">← <span>Return to auction</span></button><div class="paused-pill"><i></i> AUCTION PAUSED</div><span class="round-pill" id="squadRound">LOT 001 / 300</span></div>
+      <div class="squad-page-head"><div><div class="eyebrow">FRANCHISE ROOM · LIVE ROSTERS</div><h1>Squads so far<span>✦</span></h1><p>Every pick. Every purse. The auction is on pause while you’re here.</p></div><div class="squad-page-legend"><span><i class="local-dot"></i> LOCAL</span><span><i class="foreign-dot"></i> OVERSEAS</span><span class="squad-size-key">MIN 15 <b>/</b> MAX 20</span></div></div>
+      <div class="squad-team-tabs" id="squadTeamTabs"></div><div class="squad-summary-grid" id="squadSummaryGrid"></div><div class="squad-rosters" id="squadRosters"></div>
+      <div class="squad-bottom"><span>ALL EIGHT FRANCHISES <b>✦</b> LIVE SQUAD VIEW</span><button class="button button-lime" id="resumeAuction"><span>Resume auction</span><b>↗</b></button></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button id="modalClose" class="modal-close" aria-label="Close">×</button><div class="eyebrow" id="modalEyebrow">AUCTION RULEBOOK</div><h2 id="modalTitle">How the auction works</h2><div id="modalContent" class="modal-content"></div><button class="button button-lime" id="modalOkay"><span>Got it</span><b>↗</b></button></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
