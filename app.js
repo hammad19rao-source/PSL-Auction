@@ -313,6 +313,7 @@
   function performBid(teamId,source='human') {
     if(!state||state.status!=='active'||!state.current)return;
     if(state.deadlineAt&&Date.now()>=state.deadlineAt){closeLot();return;}
+    if(state.highTeam===teamId){ if(teamId===currentTeamId)toast('Wait for another team to bid before raising again.'); return; }
     const price=nextPrice();
     if(!teamCanBuy(teamId,price,state.current)){ if(teamId===currentTeamId)toast('Not enough purse or squad room for this bid.'); return; }
     state.currentBid=price;state.highTeam=teamId;state.status='active';state.aiCursor=teams.findIndex(t=>t.id===teamId);
@@ -406,8 +407,8 @@
       $('baseValue').textContent=p.base.toFixed(1);$('currentBidValue').textContent=state.currentBid.toFixed(1);$('categoryStamp').className=`category-stamp ${p.tier.toLowerCase()}`;$('categoryStamp').innerHTML=`<span>${p.tier.toUpperCase()}</span><b>${String(state.lot).padStart(2,'0')}</b>`;
       const leader=state.highTeam?team(state.highTeam):null;$('bidLeader').textContent=leader?`Leading · ${state.teams[state.highTeam].manager} (${leader.short})`:'Waiting for the opening bid';
       const next=nextPrice(),upNext=nextAITeam();$('bidButtonValue').textContent=`${next.toFixed(1)} cr`;
-      $('bidHelp').textContent=state.highTeam?`5 sec to raise${upNext?` · ${team(upNext.id).short} up next`:' · last bid wins'}`:`10 sec opening${upNext?` · ${team(upNext.id).short} up first`:' · no AI bids left'}`;
-      const can=state.status==='active'&&teamCanBuy(currentTeamId,next,p);$('bidButton').disabled=!can;$('passButton').disabled=state.status!=='active';
+      $('bidHelp').textContent=state.highTeam?(state.highTeam===currentTeamId?'Wait for another team to bid before you can raise':'5 sec to raise')+`${upNext?` · ${team(upNext.id).short} up next`:' · last bid wins'}`:`10 sec opening${upNext?` · ${team(upNext.id).short} up first`:' · no AI bids left'}`;
+      const can=state.status==='active'&&state.highTeam!==currentTeamId&&teamCanBuy(currentTeamId,next,p);$('bidButton').disabled=!can;$('passButton').disabled=state.status!=='active';
       if(state.status==='paused'){$('feedStatus').innerHTML='<i style="background:#e8c25c"></i> PAUSED';}
       else if(state.status==='sold')$('feedStatus').innerHTML='<i></i> SOLD';else if(state.status==='unsold')$('feedStatus').innerHTML='<i></i> PASSED';else if(state.status==='complete')$('feedStatus').innerHTML='<i></i> COMPLETE';else $('feedStatus').innerHTML='<i></i> LIVE';
     } else {
